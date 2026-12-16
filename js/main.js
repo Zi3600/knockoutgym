@@ -64,3 +64,6 @@ if (bf) {
     window.open(`${base}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
   });
 }
+
+// foto verbergen zodra de video echt speelt (anders zou ze erdoor schemeren)
+if (hv) hv.addEventListener("playing", () => hv.closest(".hero").classList.add("has-video"));
