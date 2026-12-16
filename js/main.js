@@ -42,11 +42,9 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll(".rv").forEach((el) => io.observe(el));
 
-// hero video: toon enkel als het bestand echt laadt, anders blijft de foto
-const hv = document.querySelector("video.bg");
-if (hv) {
-  hv.addEventListener("error", () => hv.remove(), true);
-  hv.querySelector("source")?.addEventListener("error", () => hv.remove());
+// achtergrondvideo: niet afspelen bij "minder beweging"
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video.sbg").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
 }
 
 // reserveren: pas bij klikken op verzenden opent WhatsApp, met ingevulde gegevens
@@ -64,6 +62,3 @@ if (bf) {
     window.open(`${base}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
   });
 }
-
-// foto verbergen zodra de video echt speelt (anders zou ze erdoor schemeren)
-if (hv) hv.addEventListener("playing", () => hv.closest(".hero").classList.add("has-video"));
