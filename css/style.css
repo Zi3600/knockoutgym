@@ -247,3 +247,8 @@ footer a:hover{color:#fff}
 .mapbox{display:grid;gap:14px;align-content:start}
 .mapbox iframe{width:100%;height:420px;border:1px solid var(--line);background:var(--panel)}
 .info a:not(.btn){color:var(--orange)}
+
+/* hero: zwart-wit video, lage dekking */
+.hero{background:#000}
+.hero .bg{filter:grayscale(1) contrast(1.1);opacity:.38}
+.hero.has-video img.bg{display:none}
